@@ -1,21 +1,35 @@
-# Snake
+# Genshin-Style Turn-Based Elemental Combat
 
-Minimal classic Snake built as a static browser app with no external dependencies.
+This project is a Python object-oriented combat simulation inspired by Genshin Impact and Genius Invokation TCG.
 
 ## Run
 
-From the repo root:
-
-```powershell
-python -m http.server 8000
+```bash
+python main.py
 ```
 
-Then open `http://localhost:8000`.
+## Project Structure
 
-## Manual Verification
+- `main.py`: demo entry point.
+- `src/`: Python class implementations.
+- `doc/`: assignment documents and UML PDF.
+- `submission/`: packaged submission artifacts.
 
-- Confirm arrow keys and `WASD` move the snake one grid step per tick.
-- Confirm the snake grows and the score increments after eating food.
-- Confirm hitting the wall or the snake body ends the game.
-- Confirm `Pause` or space toggles the game loop without resetting state.
-- Confirm `Restart` or Enter after game over starts a fresh run.
+## Core Classes
+
+- `CombatUnit`: abstract base class for combat units.
+- `PlayableCharacter`: player character with normal attack, elemental skill, elemental burst, and energy.
+- `Enemy`: enemy unit with high HP and normal attack.
+- `Team`: manages two playable characters and the active character.
+- `ReactionSystem`: calculates elemental reactions for Pyro, Hydro, Electro, Cryo, and Geo.
+- `BattleSystem`: controls turn flow and enforces one player action per turn.
+
+## Rules
+
+- A team contains exactly two playable characters.
+- One character is active and the other is on standby.
+- Each turn allows one player action: normal attack, elemental skill, elemental burst, or switch character.
+- The enemy acts after the player if it is alive.
+- Normal attack gains more energy than elemental skill.
+- Elemental skill and elemental burst apply the character's element and may trigger reactions.
+- Dendro and Anemo are intentionally excluded.

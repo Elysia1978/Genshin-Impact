@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+tmp_pdf_text.txt
+submission/conversation_screenshot_pages/
+submission/conversation_screenshot_pages_v2/
